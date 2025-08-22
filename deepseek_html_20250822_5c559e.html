@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LankaPay Gateway | Secure Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .order-summary {
+            flex: 1;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 30px;
+        }
+        
+        .payment-form {
+            flex: 1.5;
+            padding: 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            color: #ffdd40;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .order-title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .customer-info {
+            margin-bottom: 25px;
+        }
+        
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .order-details {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .product {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .payment-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .payment-title {
+            font-size: 24px;
+            color: #2d3436;
+            margin-bottom: 10px;
+        }
+        
+        .payment-subtitle {
+            color: #636e72;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2d3436;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .payment-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-option {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-option.active {
+            border-color: #6a11cb;
+            background-color: rgba(106, 17, 203, 0.1);
+        }
+        
+        .payment-option i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #636e72;
+        }
+        
+        .payment-option.active i {
+            color: #6a11cb;
+        }
+        
+        .bank-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .bank-option {
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .bank-option.active {
+            border-color: #6a11cb;
+            background-color: rgba(106, 17, 203, 0.1);
+        }
+        
+        .bank-option img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+            margin-bottom: 5px;
+        }
+        
+        .pay-button {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 8px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .pay-button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .secure-note {
+            text-align: center;
+            margin-top: 15px;
+            color: #636e72;
+            font-size: 14px;
+        }
+        
+        .secure-note i {
+            color: #6a11cb;
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .order-summary {
+                order: 2;
+            }
+            
+            .payment-form {
+                order: 1;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .bank-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="order-summary">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-store"></i></div>
+                <div class="logo-text">E-Shop Lanka</div>
+            </div>
+            
+            <h2 class="order-title">Order Summary</h2>
+            
+            <div class="customer-info">
+                <div class="info-item">
+                    <span>Customer Name:</span>
+                    <span>Sanjaya Perera</span>
+                </div>
+                <div class="info-item">
+                    <span>Order Number:</span>
+                    <span>ESL238945</span>
+                </div>
+                <div class="info-item">
+                    <span>Order Date:</span>
+                    <span>Oct 15, 2023</span>
+                </div>
+            </div>
+            
+            <div class="order-details">
+                <div class="product">
+                    <span>Samsung Mobile</span>
+                    <span>$760.00</span>
+                </div>
+                <div class="product">
+                    <span>Mens Bond Watch</span>
+                    <span>$150.00</span>
+                </div>
+                <div class="product">
+                    <span>Wireless Earbuds</span>
+                    <span>$120.00</span>
+                </div>
+                
+                <div class="product">
+                    <span>Shipping:</span>
+                    <span>FREE</span>
+                </div>
+                
+                <div class="total">
+                    <span>Total Amount:</span>
+                    <span>$1,030.00</span>
+                </div>
+            </div>
+            
+            <div class="conversion">
+                <div class="info-item">
+                    <span>Amount in LKR:</span>
+                    <span>Rs 339,900.00</span>
+                </div>
+                <div class="info-item">
+                    <span>Exchange Rate:</span>
+                    <span>1 USD = 330 LKR</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="payment-form">
+            <div class="payment-header">
+                <h2 class="payment-title">LankaPay Secure Gateway</h2>
+                <p class="payment-subtitle">Complete your payment securely</p>
+            </div>
+            
+            <div class="payment-options">
+                <div class="payment-option active" id="cardOption">
+                    <i class="fas fa-credit-card"></i>
+                    <div>Credit/Debit Card</div>
+                </div>
+                <div class="payment-option" id="bankOption">
+                    <i class="fas fa-university"></i>
+                    <div>Internet Banking</div>
+                </div>
+                <div class="payment-option" id="mobileOption">
+                    <i class="fas fa-mobile-alt"></i>
+                    <div>Mobile Payment</div>
+                </div>
+            </div>
+            
+            <!-- Card Payment Form -->
+            <div id="cardForm">
+                <div class="form-group">
+                    <label class="form-label">Card Number</label>
+                    <input type="text" class="form-input" placeholder="Enter 16-digit card number" maxlength="19" id="cardNumber">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Expiry Date</label>
+                        <input type="text" class="form-input" placeholder="MM/YY" maxlength="5" id="expiryDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">CVV</label>
+                        <input type="text" class="form-input" placeholder="123" maxlength="3" id="cvv">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Cardholder Name</label>
+                    <input type="text" class="form-input" placeholder="As shown on card" id="cardName">
+                </div>
+            </div>
+            
+            <!-- Bank Payment Form -->
+            <div id="bankForm" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Select Your Bank</label>
+                    <div class="bank-options">
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/combank.lk" alt="Commercial Bank">
+                            <div>Commercial</div>
+                        </div>
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/boc.lk" alt="Bank of Ceylon">
+                            <div>BOC</div>
+                        </div>
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/peoplesbank.lk" alt="People's Bank">
+                            <div>People's</div>
+                        </div>
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/hnb.net" alt="HNB">
+                            <div>HNB</div>
+                        </div>
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/nsb.lk" alt="NSB">
+                            <div>NSB</div>
+                        </div>
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/dfcc.lk" alt="DFCC">
+                            <div>DFCC</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Internet Banking Username</label>
+                    <input type="text" class="form-input" placeholder="Enter your username">
+                </div>
+            </div>
+            
+            <!-- Mobile Payment Form -->
+            <div id="mobileForm" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Select Mobile Payment</label>
+                    <div class="bank-options">
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/mcash.lk" alt="mCash">
+                            <div>mCash</div>
+                        </div>
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/genie.lk" alt="Genie">
+                            <div>Genie</div>
+                        </div>
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/ezcash.lk" alt="eZ Cash">
+                            <div>eZ Cash</div>
+                        </div>
+                        <div class="bank-option">
+                            <img src="https://logo.clearbit.com/sampath.lk" alt="Sampath">
+                            <div>Sampath</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="text" class="form-input" placeholder="07X XXX XXXX">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">PIN</label>
+                    <input type="password" class="form-input" placeholder="Enter your PIN">
+                </div>
+            </div>
+            
+            <button class="pay-button" id="payButton">Pay Now Rs 339,900.00</button>
+            
+            <p class="secure-note">
+                <i class="fas fa-lock"></i> Your payment is secured with SSL encryption
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Payment option selection
+        const cardOption = document.getElementById('cardOption');
+        const bankOption = document.getElementById('bankOption');
+        const mobileOption = document.getElementById('mobileOption');
+        
+        const cardForm = document.getElementById('cardForm');
+        const bankForm = document.getElementById('bankForm');
+        const mobileForm = document.getElementById('mobileForm');
+        
+        const payButton = document.getElementById('payButton');
+        
+        // Set active payment option
+        function setActiveOption(option, form) {
+            // Remove active class from all options
+            [cardOption, bankOption, mobileOption].forEach(opt => {
+                opt.classList.remove('active');
+            });
+            
+            // Hide all forms
+            [cardForm, bankForm, mobileForm].forEach(frm => {
+                frm.style.display = 'none';
+            });
+            
+            // Set active option and show corresponding form
+            option.classList.add('active');
+            form.style.display = 'block';
+        }
+        
+        // Event listeners for payment options
+        cardOption.addEventListener('click', () => {
+            setActiveOption(cardOption, cardForm);
+        });
+        
+        bankOption.addEventListener('click', () => {
+            setActiveOption(bankOption, bankForm);
+        });
+        
+        mobileOption.addEventListener('click', () => {
+            setActiveOption(mobileOption, mobileForm);
+        });
+        
+        // Bank option selection
+        const bankOptions = document.querySelectorAll('.bank-option');
+        bankOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                bankOptions.forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+            });
+        });
+        
+        // Format card number input
+        const cardNumberInput = document.getElementById('cardNumber');
+        cardNumberInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 16) {
+                value = value.slice(0, 16);
+            }
+            
+            // Format with spaces every 4 digits
+            let formattedValue = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formattedValue += ' ';
+                }
+                formattedValue += value[i];
+            }
+            
+            e.target.value = formattedValue;
+        });
+        
+        // Format expiry date input
+        const expiryInput = document.getElementById('expiryDate');
+        expiryInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 4) {
+                value = value.slice(0, 4);
+            }
+            
+            if (value.length > 2) {
+                e.target.value = value.slice(0, 2) + '/' + value.slice(2);
+            } else {
+                e.target.value = value;
+            }
+        });
+        
+        // Pay button event
+        payButton.addEventListener('click', function() {
+            // Validate form based on active payment method
+            let isValid = true;
+            let errorMessage = '';
+            
+            if (cardOption.classList.contains('active')) {
+                if (cardNumberInput.value.replace(/\s/g, '').length !== 16) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid 16-digit card number';
+                } else if (!expiryInput.value.includes('/') || expiryInput.value.length !== 5) {
+                    isValid = false;
+                    errorMessage = 'Please enter a valid expiry date (MM/YY)';
+                }
+            }
+            
+            if (isValid) {
+                // In a real implementation, this would process the payment
+                alert('Payment processed successfully!\n\nThank you for your purchase. Your order will be delivered within 3-5 business days.');
+                
+                // Redirect to confirmation page
+                window.location.href = "order-confirmation.html";
+            } else {
+                alert('Error: ' + errorMessage);
+            }
+        });
+    </script>
+</body>
+</html>
